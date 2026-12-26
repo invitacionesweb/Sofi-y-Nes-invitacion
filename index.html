@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOFI Y NES</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.0/font/bootstrap-icons.css" integrity="sha384-7ynz3n3tAGNUYFZD3cWe5PDcE36xj85vyFkawcF6tIwxvIecqKvfwLiaFdizhPpN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mediaelement/4.2.16/mediaelementplayer.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+</head>
+<body>
+
+<!-- ⚠️ REVISAR: la portada se carga desde style.css. Cambiar ahí la imagen: Sofi & Nes, 13/02/2027 y la frase "Si hay boda, hay joda". -->
+<!-- ⚠️ REVISAR: la fecha de la cuenta regresiva está en countdwon.js: 13/02/2027 20:00 hs. -->
+    <div class="background"></div>
+
+    <div class="audiodiv">
+        <audio id="myAudio" preload="auto">
+<!-- ⚠️ REVISAR: subir a la carpeta el mp3 de Olivia Dean - So Easy con este mismo nombre de archivo. -->
+            <source src="./abcd.mp3" type="audio/mpeg">
+        </audio>
+        <div id="playPauseBtn" class="play">
+            <img src="./img/notamusical.png" alt="Icono de música">
+        </div>
+    </div>
+
+    <p data-aos="fade-up" class="titulocontador">Faltan:</p>
+    <div class="contador">
+        <div class="bloque">
+            <div data-aos="fade-up" id="dias" class="numero"></div>
+            <div data-aos="fade-up" class="etiqueta">Días</div>
+        </div>
+        <div class="bloque">
+            <div data-aos="fade-up" id="horas" class="numero"></div>
+            <div data-aos="fade-up" class="etiqueta">horas</div>
+        </div>
+        <div class="bloque">
+            <div data-aos="fade-up" id="minutos" class="numero"></div>
+            <div data-aos="fade-up" class="etiqueta">minutos</div>
+        </div>
+        <div class="bloque">
+            <div data-aos="fade-up" id="segundos" class="numero"></div>
+            <div data-aos="fade-up" class="etiqueta">segundos</div>
+        </div>
+    </div>
+
+    <div class="datos-ubicacion">
+        <div>
+            <img data-aos="fade-down" src="./img-editable/icono1.png" alt="">
+        </div>
+        <div class="datos">
+            <div>
+                <p data-aos="fade-up">20:00 Hs - Espacio Viamonte<br>Av. Patricio Peralta Ramos 3155, Mar del Plata</p>
+                <a data-aos="fade-up" class="boton" target="_blank" href="https://maps.app.goo.gl/kAB2mjfzCuvpL2gt9?g_st=iw">CÓMO LLEGAR</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="novios">
+<!-- ⚠️ REVISAR: reemplazar fotos1.png por la foto del Coliseo. -->
+        <img src="./img-editable/fotos1.png" alt="">
+        <div class="icono2">
+            <img data-aos="fade-down" src="./img-editable/icono2.png" alt="">
+        </div>
+        <div class="icono3">
+            <img data-aos="fade-up" src="./img-editable/icono3.png" alt="">
+        </div>
+    </div>
+
+    <div class="timeline">
+        <p class="timeline-title">El gran día...</p>
+        <div class="iconos">
+<!-- ⚠️ REVISAR: "Toma tu lugar 18:30" NO está en la info de Sofi y Nes (arrancan 20 hs). ¿Se borra este bloque? -->
+            <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/tulugar.png" alt="icono">
+                <p data-aos="fade-up">19:45 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Toma tu lugar</P>
+            </div>
+<!-- ⚠️ REVISAR: "Ceremonia 19:00" NO está en la info de Sofi y Nes (arrancan 20 hs con la recepción). ¿Se borra este bloque? -->
+       <!--
+     <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/anillos.png" alt="icono">
+                <p data-aos="fade-up">19:00 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Ceremonia</P>
+            </div>
+            -->
+            <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/copas.png" alt="icono">
+                <p data-aos="fade-up">20:00 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Recepción</P>
+            </div>
+            <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/cena.png" alt="icono">
+                <p data-aos="fade-up">21:30 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Cena</P>
+            </div>
+            <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/fiesta.png" alt="icono">
+                <p data-aos="fade-up">23:00 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Fiesta</P>
+            </div>
+            <div class="iconos-block">
+                <img data-aos="fade-up" src="./img-editable/vueltaacasa.png" alt="icono">
+                <p data-aos="fade-up">05:00 Hs</p>
+                <P data-aos="fade-up" class="timing-text">Vuelta a casa</P>
+            </div>
+        </div>
+    </div>
+
+    <div id="section2" class="accordion">
+        <h3 data-aos="fade-up">Antes de que nos consultes...</h3>
+
+        <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿CÓMO ME VISTO?</button>
+            <div class="accordion-content">
+                <p>FORMAL - ELEGANTE. TENEMOS UNA SOLA CONDICIÓN: ¡LAS ZAPATILLAS DESCANSAN HASTA QUE EMPIECE LA FIESTA!</p>
+<!-- ⚠️ REVISAR: la aclaración del blanco NO está en la info de Sofi y Nes (y ellos dicen "una sola condición"). ¿Se borra? -->
+                <p>NO OLVIDES QUE EL BLANCO ES DE LA NOVIA.🤍</p>
+            </div>
+        </div>
+
+        <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿QUÉ LES REGALO?</button>
+            <div class="accordion-content">
+                <p>NUESTRO MEJOR REGALO ES QUE ESTÉS CON NOSOTROS EN NUESTRO DÍA, PERO SI QUIERES HACERNOS UN OBSEQUIO, ACÁ DEJAMOS UNA CUENTA.</p>
+                <div class="gift-block">
+                    <div class="gift-box">
+                        <div class="boton2" data-copy="0110206430020612245801">COPIAR CBU</div>
+                    </div>
+                    <br>
+                    <div class="gift-box">
+                        <div class="boton2" data-copy="sofiynes">COPIAR ALIAS</div>
+                    </div>
+                    <br>
+                    <p>Titular de la cuenta: Ramírez Viglianco Néstor Iván y Pepi Sofía Antonela</p>
+                </div>
+            </div>
+        </div>
+
+
+               <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿DÓNDE VIVIMOS EL MINUTO A MINUTO DE LA BODA?</button>
+            <div class="accordion-content">
+                <p>NO NOS QUEREMOS PERDER DE NADA, SUBÍ TUS FOTOS Y VIDEOS DE LA BODA A NUESTRO ÁLBUM COMPARTIDO. 📸</p>
+<!-- ⚠️ REVISAR: falta el link del álbum. Pegarlo en lugar de LINK-DEL-ALBUM. -->
+                <br> <a target="_blank" class="boton2" href="LINK-DEL-ALBUM">SUBIR FOTOS</a>
+       <br> <br>
+            </div>
+        </div>
+
+
+
+        <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿PUEDO IR CON CHICOS?</button>
+            <div class="accordion-content">
+                <p>LA CELEBRACIÓN ES SOLO PARA ADULTOS. QUEREMOS QUE EN NUESTRO DÍA SOLO TENGAS QUE PREOCUPARTE POR PASARLA INCREÍBLE.</p>
+            </div>
+        </div>
+
+        <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿NECESITÁS HOSPEDAJE?</button>
+            <div class="accordion-content">
+                <p>ESCRIBINOS Y TE PASAMOS RECOMENDACIONES.</p>
+            </div>
+        </div>
+
+<!-- ⚠️ REVISAR: no pasaron teléfono ni contacto para las dudas. Si lo mandan, sumarlo acá. -->
+        <div data-aos="fade-up" class="accordion-item">
+            <button class="accordion-header">¿QUÉ PASA SI TENGO MÁS DUDAS?</button>
+            <div class="accordion-content">
+                <p>COMUNICATE CON NOSOTROS O CON NUESTROS FAMILIARES Y TE AYUDAMOS.</p>
+            </div>
+        </div>
+
+        <div class="icono4">
+            <img data-aos="fade-down" src="./img-editable/icono4.png" alt="">
+        </div>
+        <div class="icono5">
+            <img data-aos="fade-up" src="./img-editable/icono5.png" alt="">
+        </div>
+    </div>
+
+    <div class="forms">
+
+<!-- ⚠️ REVISAR: el "action" es el que venía en el modelo de Luli y Nico. Cambiarlo por el Apps Script de la planilla de Sofi y Nes, si no las confirmaciones pueden llegar a otra planilla. -->
+      <form name="asistenciaform" method="POST" action="https://script.google.com/macros/s/AKfycbw6EAXvcVuu933nF3Eug_bFxWsUVdMCExWoQME_2EFldE9XpZhRtrSHdqtpq8g96TSwgg/exec" class="formulario">
+
+            <label data-aos="fade-up" class="formtitle">Sólo faltas vos, Venis?</label>
+
+            <div class="radio-group">
+                <label class="radio-option">
+                <input type="radio" name="ASISTENCIA" value="sí" required />
+                <span>Sí</span>
+                </label>
+                <label class="radio-option">
+                <input type="radio" name="ASISTENCIA" value="no" />
+                <span>No</span>
+                </label>
+            </div>
+
+            <input type="text" name="NOMBRE" placeholder="Nombre" required />
+            <input type="text" name="APELLIDO" placeholder="Apellido" required />
+
+            <select name="DIETA">
+                <option value="" disabled selected>¿Alguna dieta especial?</option>
+                <option value="Nada">Nada / Como de todo</option>
+                <option value="Vegetariano">Vegetariano</option>
+                <option value="Vegano">Vegano</option>
+                <option value="Celíaco">Celíaco</option>
+            </select>
+        
+            <textarea name="CANCION" placeholder="Recomendale una canción al DJ 🎶"></textarea> 
+            <textarea name="MENSAJE" placeholder="Dejale un mensaje a los novios 🤍"></textarea> 
+
+            <button type="submit" class="boton">ENVIAR</button>
+        </form>
+
+
+<!-- ⚠️ REVISAR: Sofi y Nes NO pasaron fecha límite. "05 DE NOVIEMBRE" es la del modelo y ya pasó. -->
+        <p data-aos="fade-up">RECORDÁ COMPLETAR UN FORMULARIO POR PERSONA.</p>
+    </div>
+
+    <div class="novios">
+<!-- ⚠️ REVISAR: reemplazar fotos2.png por la foto del mar. -->
+        <img src="./img-editable/fotos2.png" alt="">
+        <div class="icono6">
+            <img data-aos="fade-up" src="./img-editable/icono6.png" alt="">
+        </div>
+    </div>
+
+    <div class="end">
+        <img data-aos="fade-up" src="./img-editable/manosanillos.png" alt="">
+        <h2 data-aos="fade-up">Sofi &amp; Nes</h2>
+        <p data-aos="fade-down">Te esperamos</p>
+    </div>
+
+    <footer>
+        <div class="contenido">
+            <div>
+                <img src="./img/logosiquiero.png" alt="icono si quiero">
+                <p>Hecho con &hearts; <br>
+                &#169; <b>Si,quiero!</b> - invitaciones inteligentes.
+                <br> Todos los derechos reservados.</p>
+            </div>
+            <div class="contenido-list">
+                <ul>
+                    <li><a target="_blank" href="https://www.instagram.com/siquiero.arg/"><i class="bi bi-instagram"></i></a></li>
+                    <li><a target="_blank" href="https://www.facebook.com/Invitaciones-web-112187784608681"><i class="bi bi-facebook"></i></a></li>
+                    <li><a target="_blank" href="mailto:siquiero.invitaciones@gmail.com"><i class="bi bi-envelope"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Verificar: el nombre de archivo abajo tiene "countdwon" — si el archivo real
+         se llama "countdown.js" el contador no va a cargar. -->
+    <script src="./countdwon.js"></script>
+    <script src="./reproductor.js"></script>
+    <script src="./form.js"></script>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mediaelement/4.2.16/mediaelement-and-player.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init();
+
+            // Reproduce el audio apenas la persona hace el primer scroll
+            var audio = document.getElementById('myAudio');
+            function playOnScroll() {
+                audio.play().catch(function (e) {
+                    console.warn('El navegador bloqueó la reproducción automática', e);
+                });
+                document.removeEventListener('scroll', playOnScroll);
+            }
+            document.addEventListener('scroll', playOnScroll);
+
+            // Acordeón de preguntas frecuentes (uno abierto a la vez)
+            var headers = document.querySelectorAll('.accordion-header');
+            headers.forEach(function (header) {
+                header.addEventListener('click', function () {
+                    var item = header.parentElement;
+                    var yaEstabaActivo = item.classList.contains('active');
+                    headers.forEach(function (otroHeader) {
+                        otroHeader.parentElement.classList.remove('active');
+                    });
+                    if (!yaEstabaActivo) item.classList.add('active');
+                });
+            });
+
+            // Copiar CBU / alias al portapapeles
+            document.querySelectorAll('[data-copy]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    copiarAlPortapapeles(el.getAttribute('data-copy'));
+                });
+            });
+        });
+
+        function copiarAlPortapapeles(texto) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto)
+                    .then(function () { alert('Copiaste "' + texto + '" a tu portapapeles'); })
+                    .catch(function () { copiarAlPortapapeleFallback(texto); });
+            } else {
+                copiarAlPortapapeleFallback(texto);
+            }
+        }
+
+        function copiarAlPortapapeleFallback(texto) {
+            var tempInput = document.createElement('input');
+            document.body.appendChild(tempInput);
+            tempInput.value = texto;
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            alert('Copiaste "' + texto + '" a tu portapapeles');
+        }
+    </script>
+
+</body>
+</html>
